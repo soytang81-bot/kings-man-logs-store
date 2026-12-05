@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King's Man Logs Store — Verified Social Media Logs, Ads & Account Boost</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-strip">🔥 Pick, Pay 💰, Get Log! • Buy 1 or 10 Logs Today + Facebook Ads & Account Boost</div>
+
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">King's Man <span>LOGS STORE</span></a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-orange btn-sm cart-btn" onclick="openCartDrawer()">
+          🛒 Cart <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="admin.html" class="btn btn-dark btn-sm">Admin</a>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="globalSearch" placeholder="Search Facebook, Twitter 6k, Instagram, Boost..." />
+        <button type="button" class="btn btn-orange btn-sm" id="searchBtn">Search</button>
+      </div>
+    </div>
+
+    <nav class="sub-nav">
+      <div class="container sub-nav-inner">
+        <a href="index.html" class="active">Storefront</a>
+        <a href="service.html">Ads &amp; Boost Services</a>
+        <a href="payment.html">Payment</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="orders.html">Orders</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-cat-strip">
+    <button type="button" class="cat-pill active" data-cat="ALL">All</button>
+    <button type="button" class="cat-pill" data-cat="Facebook">Facebook</button>
+    <button type="button" class="cat-pill" data-cat="Twitter">Twitter</button>
+    <button type="button" class="cat-pill" data-cat="Instagram">Instagram</button>
+    <button type="button" class="cat-pill" data-cat="Boost">Boost Account</button>
+    <button type="button" class="cat-pill" data-cat="WhatsApp">WhatsApp</button>
+    <button type="button" class="cat-pill" data-cat="TikTok">TikTok</button>
+  </div>
+
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <aside class="side-box">
+        <h4 style="margin-bottom:10px;font-size:0.9rem;">Categories</h4>
+        <ul class="cat-list">
+          <li><button type="button" class="active" data-cat="ALL">All Platforms</button></li>
+          <li><button type="button" data-cat="Facebook">Facebook</button></li>
+          <li><button type="button" data-cat="Twitter">Twitter</button></li>
+          <li><button type="button" data-cat="Instagram">Instagram</button></li>
+          <li><button type="button" data-cat="Boost">Boost Account</button></li>
+          <li><button type="button" data-cat="WhatsApp">WhatsApp</button></li>
+          <li><button type="button" data-cat="TikTok">TikTok</button></li>
+        </ul>
+      </aside>
+
+      <div class="hero-banner">
+        <span class="badge" style="width:fit-content;">King's Man Logs Store</span>
+        <h1>Pick, Pay 💰, Get Log!</h1>
+        <p>Buy 1 or 10 verified logs today, run high-converting Facebook Ads, or boost your account numbers fast.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="#accountsSection" class="btn btn-orange btn-sm">Buy Logs Now</a>
+          <a href="#adsAndBoostSection" class="btn btn-outline btn-sm">Facebook Ads &amp; Boost</a>
+        </div>
+      </div>
+
+      <aside class="right-promo">
+        <div class="promo-tile">
+          <h4>OPay Instant Pay</h4>
+          <p>Pay directly to <span data-account-number>8122397936</span> (<span data-bank-name>OPay</span>).</p>
+        </div>
+        <div class="promo-tile">
+          <h4>Boost Account</h4>
+          <p>Grow followers, views, likes &amp; inbox leads fast.</p>
+        </div>
+        <a href="admin.html" class="btn btn-dark btn-sm admin-cta">+ Add New Listing / Link</a>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="accountsSection" class="section-block">
+      <div class="section-bar">
+        <span>🔥 Available Social Media Logs</span>
+        <span>Pick, Pay, Get Log</span>
+      </div>
+      <div class="products-grid" id="accountsGrid"></div>
+    </section>
+
+    <section id="servicesSection" class="section-block">
+      <div class="section-bar dark-bar">
+        <span>🚀 Facebook Ads &amp; Account Boost Services</span>
+        <a href="service.html" style="color:#f68b1e;font-size:0.82rem;">All Services →</a>
+      </div>
+      <div class="products-grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="adsAndBoostSection" class="section-block">
+      <div class="section-bar">
+        <span>📌 What Facebook Ads Can Do & Account Boosting</span>
+        <span>Slide In ASAP 🔥</span>
+      </div>
+
+      <div class="ads-guide-grid">
+        <div class="guide-card">
+          <h3>💼 Benefits of Facebook Ads</h3>
+          <p style="font-size:0.82rem;color:#555;margin-bottom:8px;">
+            Facebook ads help businesses reach more people online and turn them into customers through targeted promotions.
+          </p>
+          <ul class="guide-list">
+            <li>Reach thousands of potential customers fast</li>
+            <li>Target people by location, age, interests &amp; behavior</li>
+            <li>Increase sales, leads, calls &amp; messages</li>
+            <li>Promote products, services, events or content</li>
+            <li>Run ads with any budget — daily or lifetime</li>
+            <li>Get measurable results (views, clicks, conversions)</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>🎯 Types of Facebook Ad Goals</h3>
+          <div class="goals-grid">
+            <div class="goal-item"><strong>1. Brand Awareness</strong>Let more people know your business</div>
+            <div class="goal-item"><strong>2. Traffic</strong>Drive people to your website or WhatsApp</div>
+            <div class="goal-item"><strong>3. Engagement</strong>Get likes, comments, shares</div>
+            <div class="goal-item"><strong>4. Leads</strong>Collect phone numbers &amp; emails</div>
+            <div class="goal-item"><strong>5. Sales / Conversions</strong>Sell products or get direct purchases</div>
+            <div class="goal-item"><strong>6. Messages</strong>Bring customers straight to your inbox 📥</div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="service.html" class="btn btn-orange btn-sm">🚀 Boost Your Account Numbers</a>
+            <a href="payment.html" class="btn btn-dark btn-sm">Pay &amp; Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hustle-banner">
+        <p>"A Business Man has no friends, no enemies, no emotions and no deviation, all he love is the color of money."</p>
+        <p>Another day to try again 🎊 — Make sure to buy 1 or 10 logs from us today.</p>
+        <p class="highlight-line">Pick, Pay 💰, Get log! • Slide 🛝 in asap as e Dey hot 🥵 🔥</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">King's Man Logs Store • Pick, Pay 💰, Get Log! • All Prices in Naira (₦)</div>
+  </footer>
+
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="cart-drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6;padding-bottom:10px;">
+          <h3>Shopping Cart</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsList"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartDrawerTotal">₦0</span>
+        </div>
+        <button type="button" class="btn btn-orange" style="width:100%;" onclick="goToCartCheckout()">
+          Proceed to Payment
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html"><span>🏠</span><span>Home</span></a>
+    <a href="service.html"><span>🛠️</span><span>Services</span></a>
+    <button type="button" onclick="openCartDrawer()"><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
+    <a href="orders.html"><span>📦</span><span>Orders</span></a>
+  </nav>
+
+  <script src="payment-account.js"></script>
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

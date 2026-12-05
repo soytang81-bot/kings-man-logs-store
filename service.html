@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facebook Ads &amp; Account Boost — King's Man Logs Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">King's Man <span>LOGS STORE</span></a>
+      <div class="header-actions">
+        <button type="button" class="btn btn-orange btn-sm cart-btn" onclick="openCartDrawer()">
+          🛒 Cart <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <a href="index.html" class="btn btn-outline btn-sm">Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top:14px;">
+    <section class="section-block">
+      <div class="section-bar">
+        <span>🚀 Facebook Ads &amp; Account Boost Services</span>
+        <span>Order Now</span>
+      </div>
+      <div class="products-grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="adsAndBoostSection" class="section-block">
+      <div class="section-bar">
+        <span>📌 What Facebook Ads Can Do & Account Boosting</span>
+        <span>Slide In ASAP 🔥</span>
+      </div>
+
+      <div class="ads-guide-grid">
+        <div class="guide-card">
+          <h3>💼 Benefits of Facebook Ads</h3>
+          <p style="font-size:0.82rem;color:#555;margin-bottom:8px;">
+            Facebook ads help businesses reach more people online and turn them into customers through targeted promotions.
+          </p>
+          <ul class="guide-list">
+            <li>Reach thousands of potential customers fast</li>
+            <li>Target people by location, age, interests &amp; behavior</li>
+            <li>Increase sales, leads, calls &amp; messages</li>
+            <li>Promote products, services, events or content</li>
+            <li>Run ads with any budget — daily or lifetime</li>
+            <li>Get measurable results (views, clicks, conversions)</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>🎯 Types of Facebook Ad Goals</h3>
+          <div class="goals-grid">
+            <div class="goal-item"><strong>1. Brand Awareness</strong>Let more people know your business</div>
+            <div class="goal-item"><strong>2. Traffic</strong>Drive people to your website or WhatsApp</div>
+            <div class="goal-item"><strong>3. Engagement</strong>Get likes, comments, shares</div>
+            <div class="goal-item"><strong>4. Leads</strong>Collect phone numbers &amp; emails</div>
+            <div class="goal-item"><strong>5. Sales / Conversions</strong>Sell products or get direct purchases</div>
+            <div class="goal-item"><strong>6. Messages</strong>Bring customers straight to your inbox 📥</div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="service.html" class="btn btn-orange btn-sm">🚀 Boost Your Account Numbers</a>
+            <a href="payment.html" class="btn btn-dark btn-sm">Pay &amp; Get Started</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hustle-banner">
+        <p>"A Business Man has no friends, no enemies, no emotions and no deviation, all he love is the color of money."</p>
+        <p>Another day to try again 🎊 — Make sure to buy 1 or 10 logs from us today.</p>
+        <p class="highlight-line">Pick, Pay 💰, Get log! • Slide 🛝 in asap as e Dey hot 🥵 🔥</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="cart-drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6;padding-bottom:10px;">
+          <h3>Shopping Cart</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsList"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartDrawerTotal">₦0</span>
+        </div>
+        <button type="button" class="btn btn-orange" style="width:100%;" onclick="goToCartCheckout()">
+          Proceed to Payment
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html"><span>🏠</span><span>Home</span></a>
+    <a href="service.html"><span>🛠️</span><span>Services</span></a>
+    <button type="button" onclick="openCartDrawer()"><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
+    <a href="orders.html"><span>📦</span><span>Orders</span></a>
+  </nav>
+
+  <script src="payment-account.js"></script>
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

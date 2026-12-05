@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — King's Man Logs Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">King's Man <span>LOGS STORE</span></a>
+      <a href="index.html" class="btn btn-outline btn-sm">Store</a>
+    </div>
+  </header>
+
+  <div class="page-card">
+    <span class="badge">King's Man Logs Store Admin</span>
+    <h2 style="margin-bottom:12px;">Add Log Account or Boost Service</h2>
+    <form id="adminAddForm">
+      <div class="form-group">
+        <label>Type</label>
+        <select id="admType">
+          <option value="Account">Social Account Log</option>
+          <option value="Service">Ads / Boost Service</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Platform</label>
+        <select id="admPlatform">
+          <option value="Facebook">Facebook</option>
+          <option value="Twitter">Twitter</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Boost">Boost</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="TikTok">TikTok</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title *</label>
+        <input type="text" id="admTitle" required placeholder="e.g. Facebook with 1k Followers" />
+      </div>
+      <div class="form-group">
+        <label>Price (₦ NGN) *</label>
+        <input type="number" id="admPrice" required min="100" placeholder="10000" />
+      </div>
+      <div class="form-group">
+        <label>Specs / Details *</label>
+        <input type="text" id="admSpecs" required placeholder="e.g. Clean history • Instant transfer" />
+      </div>
+      <div class="form-group">
+        <label>Account Link (Optional)</label>
+        <input type="url" id="admLink" placeholder="https://facebook.com/..." />
+      </div>
+      <button type="submit" class="btn btn-orange" style="width:100%;">Save Listing</button>
+    </form>
+    <p id="admMsg" style="margin-top:10px;font-weight:700;color:#1b873f;"></p>
+  </div>
+
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="cart-drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6;padding-bottom:10px;">
+          <h3>Shopping Cart</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsList"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartDrawerTotal">₦0</span>
+        </div>
+        <button type="button" class="btn btn-orange" style="width:100%;" onclick="goToCartCheckout()">
+          Proceed to Payment
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html"><span>🏠</span><span>Home</span></a>
+    <a href="service.html"><span>🛠️</span><span>Services</span></a>
+    <button type="button" onclick="openCartDrawer()"><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
+    <a href="orders.html"><span>📦</span><span>Orders</span></a>
+  </nav>
+
+  <script src="payment-account.js"></script>
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('adminAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('admType').value;
+      const platform = document.getElementById('admPlatform').value;
+      const title = document.getElementById('admTitle').value.trim();
+      const price = Number(document.getElementById('admPrice').value);
+      const specs = document.getElementById('admSpecs').value.trim();
+      const link = document.getElementById('admLink').value.trim() || '#';
+
+      if (type === 'Account') {
+        const list = getAccounts();
+        list.unshift({
+          id: 'ACC-' + Date.now(),
+          platform,
+          title,
+          oldPrice: Math.round(price * 1.25),
+          price,
+          specs,
+          link
+        });
+        saveAccounts(list);
+      } else {
+        const list = getServices();
+        list.unshift({
+          id: 'SRV-' + Date.now(),
+          platform,
+          title,
+          price,
+          delivery: '24 Hours',
+          description: specs
+        });
+        saveServices(list);
+      }
+
+      document.getElementById('admMsg').textContent = `Saved "${title}" (${formatNaira(price)})!`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

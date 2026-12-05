@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment — King's Man Logs Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">King's Man <span>LOGS STORE</span></a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">Store</a>
+        <a href="orders.html" class="btn btn-outline btn-sm">Orders</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-card">
+    <span class="badge">King's Man Logs Store Checkout</span>
+    <h2 style="margin-bottom:12px;">Pick, Pay 💰, Get Log!</h2>
+
+    <div id="checkoutLineItems" style="background:#fafafa;border:1px solid #e6e6e6;padding:12px;border-radius:6px;margin-bottom:12px;"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:10px 12px;background:#fff8f0;border:1px solid #ffe0be;border-radius:6px;">
+      <strong>Total Payable</strong>
+      <span id="payTotalAmount" style="font-size:1.2rem;font-weight:800;color:#f68b1e;">₦0</span>
+    </div>
+
+    <div class="bank-box">
+      <div style="font-weight:800;font-size:0.86rem;margin-bottom:6px;color:#d9730d;">Official OPay Transfer Account</div>
+      <div class="bank-row">
+        <span>Bank Name</span>
+        <strong data-bank-name>OPay</strong>
+      </div>
+      <div class="bank-row">
+        <span>Account Number</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <strong data-account-number>8122397936</strong>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;min-height:26px;font-size:0.74rem;" onclick="copyStoreAccountNumber(this)">Copy</button>
+        </div>
+      </div>
+      <div class="bank-row">
+        <span>Account Name</span>
+        <strong data-account-name>Chinemerem Nwabu</strong>
+      </div>
+    </div>
+
+    <form id="paymentPageForm">
+      <button type="submit" class="btn btn-orange" style="width:100%;">I Have Paid — Confirm Order</button>
+    </form>
+
+    <div id="paySuccess" style="display:none;margin-top:14px;padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;">
+      <strong style="color:#1b873f;">Payment Recorded!</strong>
+      <p id="payRefText" style="font-size:0.85rem;margin:6px 0 10px;"></p>
+      <a href="orders.html" class="btn btn-dark btn-sm">View Orders</a>
+    </div>
+  </div>
+
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="cart-drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6;padding-bottom:10px;">
+          <h3>Shopping Cart</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsList"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartDrawerTotal">₦0</span>
+        </div>
+        <button type="button" class="btn btn-orange" style="width:100%;" onclick="goToCartCheckout()">
+          Proceed to Payment
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html"><span>🏠</span><span>Home</span></a>
+    <a href="service.html"><span>🛠️</span><span>Services</span></a>
+    <button type="button" onclick="openCartDrawer()"><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
+    <a href="orders.html"><span>📦</span><span>Orders</span></a>
+  </nav>
+
+  <script src="payment-account.js"></script>
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = getCart();
+      const listEl = document.getElementById('checkoutLineItems');
+      const totalEl = document.getElementById('payTotalAmount');
+
+      if (!items.length) {
+        listEl.innerHTML = `<p style="font-size:0.85rem;color:#666;">Your cart is empty. <a href="index.html" style="color:#f68b1e;font-weight:700;">Browse logs</a></p>`;
+        totalEl.textContent = formatNaira(0);
+        return;
+      }
+
+      const total = getCartTotal();
+      totalEl.textContent = formatNaira(total);
+
+      listEl.innerHTML = items
+        .map(
+          (i) => `
+          <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #ececec;font-size:0.86rem;">
+            <div>
+              <strong>${i.title}</strong>
+              <div style="font-size:0.74rem;color:#666;">${i.type} • Qty: ${i.qty}</div>
+            </div>
+            <strong>${formatNaira(i.price * i.qty)}</strong>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('paymentPageForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!items.length) return;
+        const ref = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+        const summaryTitle =
+          items.length === 1
+            ? items[0].title
+            : `${items.length} Items (${items.map((x) => x.title).join(', ')})`;
+
+        addOrder({
+          orderId: ref,
+          itemTitle: summaryTitle,
+          type: items.length > 1 ? 'Cart Bundle' : items[0].type,
+          amount: total,
+          method: 'OPay Transfer',
+          status: 'Paid / Processing',
+          date: new Date().toLocaleDateString()
+        });
+
+        clearCart();
+        updateCartBadge();
+        renderCartDrawer();
+        document.getElementById('payRefText').textContent = `Order ${ref} (${formatNaira(total)}) saved.`;
+        document.getElementById('paySuccess').style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — King's Man Logs Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="main-header">
+    <div class="container header-row">
+      <a href="index.html" class="logo">King's Man <span>LOGS STORE</span></a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">Store</a>
+        <a href="admin.html" class="btn btn-orange btn-sm">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-card wide-card">
+    <h2 id="dashWelcome">Welcome</h2>
+    <p id="dashMeta" style="color:#666;margin-bottom:14px;font-size:0.86rem;"></p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
+      <div style="background:#fff8f0;border:1px solid #ffe0be;padding:14px;border-radius:6px;">
+        <small>Logs Available</small>
+        <div id="statAccounts" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+      <div style="background:#f5f5f5;border:1px solid #e6e6e6;padding:14px;border-radius:6px;">
+        <small>Ads &amp; Boost Services</small>
+        <div id="statServices" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:14px;border-radius:6px;">
+        <small>Orders</small>
+        <div id="statOrders" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-drawer-backdrop" id="cartDrawerBackdrop">
+    <aside class="cart-drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6;padding-bottom:10px;">
+          <h3>Shopping Cart</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsList"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cartDrawerTotal">₦0</span>
+        </div>
+        <button type="button" class="btn btn-orange" style="width:100%;" onclick="goToCartCheckout()">
+          Proceed to Payment
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html"><span>🏠</span><span>Home</span></a>
+    <a href="service.html"><span>🛠️</span><span>Services</span></a>
+    <button type="button" onclick="openCartDrawer()"><span>🛒</span><span>Cart (<span data-cart-count>0</span>)</span></button>
+    <a href="orders.html"><span>📦</span><span>Orders</span></a>
+  </nav>
+
+  <script src="payment-account.js"></script>
+  <script src="database.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const user = getCurrentUser();
+    document.getElementById('dashWelcome').textContent = `Welcome, ${user.name}`;
+    document.getElementById('dashMeta').textContent = `${user.email} • ${user.role}`;
+    document.getElementById('statAccounts').textContent = getAccounts().length;
+    document.getElementById('statServices').textContent = getServices().length;
+    document.getElementById('statOrders').textContent = getOrders().length;
+  </script>
+</body>
+</html>
